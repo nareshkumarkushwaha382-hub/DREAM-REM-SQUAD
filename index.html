@@ -9,7 +9,6 @@
   <meta property="og:description" content="Dream Rem Squad was here. Join our global worldwide fan community for Re:ZERO's Rem.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
 
@@ -35,7 +34,7 @@
   </header>
 
   <main>
-    <!-- Hero Section with Prominent Join DRS Button -->
+    <!-- Hero Section -->
     <section class="hero-section" style="text-align: center; padding: 4rem 1rem 6rem 1rem; position: relative;">
       <div class="badge" style="margin-bottom: 1.5rem;">Worldwide Fan Community Foundation</div>
       <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 0.5rem; background: linear-gradient(to bottom, #ffffff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
@@ -48,9 +47,11 @@
         A structured international community built for fans who cherish Rem, her profound journey, and the wondrous atmospheric dark-fantasy universe of Re:ZERO.
       </p>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-        <a href="join.html" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">JOIN DRS</a>
+        <button type="button" id="hero-join-btn" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">JOIN DRS</button>
+        <a href="join.html" class="btn btn-outline">Membership Details</a>
         <a href="about.html" class="btn btn-outline">Explore DRS Identity</a>
       </div>
+      <p id="join-status-msg" role="status" aria-live="polite" style="margin-top: 1rem; font-size: 0.9rem; color: var(--primary); min-height: 1.4rem;"></p>
     </section>
 
     <!-- What is DRS Grid Overview -->
@@ -62,15 +63,15 @@
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
         <div class="card">
-          <h3 style="margin-bottom: 1rem; color: var(--primary);">💙 Dedicated Identity</h3>
+          <h3 style="margin-bottom: 1rem; color: var(--primary);">Dedicated Identity</h3>
           <p>More than a fan page—DRS is a permanent anchor for community-driven projects, creative showcases, and collaborative discussions.</p>
         </div>
         <div class="card">
-          <h3 style="margin-bottom: 1rem; color: var(--primary);">🌐 Worldwide Reach</h3>
+          <h3 style="margin-bottom: 1rem; color: var(--primary);">Worldwide Reach</h3>
           <p>Uniting fans across borders, languages, and time zones under a shared appreciation for Rem's enduring loyalty and compassion.</p>
         </div>
         <div class="card">
-          <h3 style="margin-bottom: 1rem; color: var(--primary);">🛡️ Positive Culture</h3>
+          <h3 style="margin-bottom: 1rem; color: var(--primary);">Positive Culture</h3>
           <p>Rooted in strict mutual respect, artist protection, and well-curated spoiler systems so every fan can enjoy the journey safely.</p>
         </div>
       </div>
@@ -97,56 +98,25 @@
       </div>
     </section>
 
-    <!-- Worldwide Presence -->
-<section class="card" style="text-align: center; padding: 3rem 2rem; margin-bottom: 4rem; background: linear-gradient(to bottom, var(--surface), rgba(3,7,18,0.9));">
-  <span class="badge" style="margin-bottom: 1rem;">Worldwide Presence</span>
-
-  <h3 style="font-size: 1.75rem; margin-bottom: 0.5rem;">
-    Dream Rem Squad Around the World
-  </h3>
-
-  <p style="max-width: 650px; margin: 0 auto 2rem auto;">
-    From one Rem fan to a worldwide community. As DRS grows, this section
-    will show where our registered members come from and how the community
-    continues to grow.
-  </p>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 800px; margin: 0 auto;">
-
-    <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
-      <h4 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
-        Coming Soon
-      </h4>
-      <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
-        Countries Represented
-      </p>
-    </div>
-
-    <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
-      <h4 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
-        Coming Soon
-      </h4>
-      <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
-        Registered Members
-      </p>
-    </div>
-
-    <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
-      <h4 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">
-        Active
-      </h4>
-      <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
-        DRS Website
-      </p>
-    </div>
-
-  </div>
-
-  <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted);">
-    Statistics will be generated from voluntary DRS registrations once the
-    membership system is connected.
-  </p>
-</section>
+    <!-- Community Statistics -->
+    <section class="card" style="text-align: center; padding: 3rem 2rem; margin-bottom: 4rem; background: linear-gradient(to bottom, var(--surface), rgba(3,7,18,0.9));">
+      <h3 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Global Community Status</h3>
+      <p style="margin-bottom: 2rem;">Powered by Supabase. Full account profiles and login remain Coming Soon.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 800px; margin: 0 auto;">
+        <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+          <h4 id="member-counter" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">0</h4>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">DRS Pledges</p>
+        </div>
+        <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+          <h4 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">Coming Soon</h4>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Fan Art Submissions</p>
+        </div>
+        <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+          <h4 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">Active</h4>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Global Website Status</p>
+        </div>
+      </div>
+    </section>
 
     <!-- Call to Action -->
     <section style="text-align: center; padding: 4rem 1rem;">
@@ -165,6 +135,7 @@
   </footer>
 
   <button id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
