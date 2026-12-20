@@ -96,3 +96,57 @@ function revealSpoiler(boxId) {
     spoilerBox.classList.add('revealed');
   }
 }
+
+// DRS Wallpaper Download System
+document.addEventListener("DOMContentLoaded", () => {
+  const wallpaperCards = document.querySelectorAll(".wallpaper-card");
+
+  wallpaperCards.forEach((card) => {
+    const image = card.querySelector(".wallpaper-preview img");
+    const button = card.querySelector("button");
+
+    if (!image || !button) return;
+
+    button.removeAttribute("onclick");
+
+    button.addEventListener("click", async () => {
+      const imageURL = image.getAttribute("src");
+      const originalText = button.textContent;
+
+      button.disabled = true;
+      button.textContent = "Preparing...";
+
+      try {
+        const response = await fetch(imageURL);
+
+        if (!response.ok) {
+          throw new Error("Image could not be downloaded.");
+        }
+
+        const blob = await response.blob();
+        const blobURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = blobURL;
+        link.download = imageURL.split("/").pop() || "DRS-Wallpaper.png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(blobURL);
+
+        button.textContent = "Downloaded!";
+      } catch (error) {
+        console.error("DRS Download Error:", error);
+        button.textContent = "Download Failed";
+        alert("Unable to download wallpaper. Please try again.");
+      }
+
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 2000);
+    });
+  });
+});
