@@ -51,14 +51,58 @@
       </p>
     </div>
 
-    <div class="card" style="text-align: center; padding: 3rem; margin-bottom: 2.5rem; border: 1px dashed var(--border);">
-      <span class="badge" style="margin-bottom: 1rem;">Future Infrastructure</span>
-      <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">Membership System Placeholder</h3>
-      <p style="max-width: 600px; margin: 0 auto 1.5rem auto;">
-        Account registration, member badges, and official platform links will appear here when ready.
-      </p>
-      <span class="badge">Coming Soon</span>
+    
+<div class="card" style="padding: 2rem; margin-bottom: 2.5rem;">
+  <span class="badge">DRS Membership</span>
+  <h2 style="margin: 1rem 0;">Join the Squad</h2>
+  <p style="margin-bottom: 1.5rem; color: var(--muted);">
+    Register as a member of the Dream Rem Squad community.
+  </p>
+
+  <form id="drs-join-form">
+    <div style="margin-bottom: 1rem;">
+      <label for="drs-username">Username</label>
+      <input id="drs-username" name="username"
+        type="text" maxlength="24" required
+        placeholder="Your community name">
     </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="drs-country">Country</label>
+      <input id="drs-country" name="country"
+        type="text" maxlength="60" required
+        placeholder="Your country">
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="drs-email">Email (optional)</label>
+      <input id="drs-email" name="email"
+        type="email" maxlength="100"
+        placeholder="you@example.com">
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label for="drs-interest">Favourite DRS activity</label>
+      <select id="drs-interest" name="interest" required>
+        <option value="">Choose an activity</option>
+        <option value="Fan Art">Fan Art</option>
+        <option value="Wallpapers">Wallpapers</option>
+        <option value="Community">Community</option>
+        <option value="Events">Events</option>
+        <option value="Everything">Everything</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary"
+      style="width: 100%;">
+      Join DRS
+    </button>
+
+    <p id="drs-join-message" role="status"
+      aria-live="polite" style="margin-top: 1rem;"></p>
+  </form>
+</div>
+
 
     <div style="text-align: center; margin-bottom: 2rem;">
       <a href="index.html" class="btn btn-outline">&larr; Back to Home</a>
