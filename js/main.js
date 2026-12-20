@@ -150,3 +150,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// DRS Membership Registration
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("drs-join-form");
+  if (!form) return;
+
+  const message = document.getElementById("drs-join-message");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const member = {
+      id: "DRS-" + Date.now(),
+      username: form.elements.username.value.trim(),
+      country: form.elements.country.value.trim(),
+      email: form.elements.email.value.trim(),
+      interest: form.elements.interest.value,
+      joinedAt: new Date().toISOString()
+    };
+
+    try {
+      const members = JSON.parse(
+        localStorage.getItem("drs_members") || "[]"
+      );
+
+      if (!Array.isArray(members)) {
+        throw new Error("Invalid member data");
+      }
+
+      members.push(member);
+      localStorage.setItem("drs_members", JSON.stringify(members));
+
+      message.textContent =
+        "Welcome to DREAM REM SQUAD! Your registration is saved on this device.";
+
+      message.style.color = "var(--primary)";
+      form.reset();
+
+    } catch (error) {
+      console.error("DRS registration error:", error);
+      message.textContent =
+        "Registration could not be saved. Please try again.";
+      message.style.color = "red";
+    }
+  });
+});
+
