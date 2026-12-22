@@ -262,3 +262,34 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// =====================================
+// DRS LIVE MEMBER COUNTER
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const counter = document.getElementById("drs-member-count");
+
+  if (!counter) return;
+
+  async function updateDRSMemberCount() {
+    try {
+      const { data, error } = await drsSupabase.rpc(
+        "get_drs_member_count"
+      );
+
+      if (error) throw error;
+
+      counter.textContent = Number(data).toLocaleString("en-IN");
+
+    } catch (error) {
+      console.error("DRS Member Counter:", error);
+      counter.textContent = "Unavailable";
+    }
+  }
+
+  updateDRSMemberCount();
+
+  // Refresh every 30 seconds
+  setInterval(updateDRSMemberCount, 30000);
+});
+
