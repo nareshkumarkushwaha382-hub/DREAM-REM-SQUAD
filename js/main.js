@@ -256,3 +256,145 @@ document.addEventListener("DOMContentLoaded", () => {
   updateDRSMemberCount();
   setInterval(updateDRSMemberCount, 30000);
 });
+
+// ========================================
+// DRS PUBLIC FAN ART GALLERY
+// ========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const uploadForm = document.getElementById("art-upload-form");
+  const gallery = document.getElementById("gallery-grid");
+
+  if (!uploadForm || !gallery) return;
+
+  const status = document.getElementById("art-upload-status");
+  const uploadButton = document.getElementById("art-upload-btn");
+
+  const bucket = "drs-artworks";
+
+  // Load public artworks
+  async function loadArtworks() {
+    gallery.innerHTML = "<p>Loading artworks...</p>";
+
+    const { data, error } = await drsSupabase
+      .from("drs_artworks")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error(error);
+      gallery.innerHTML = "<p>Could not load artworks.</p>";
+      return;
+    }
+
+    if (!data.length) {
+      gallery.innerHTML = "<p>No artworks yet. Be the first to share!</p>";
+      return;
+    }
+
+    gallery.innerHTML = "";
+
+    data.forEach(art => {
+      const { data: imageData } = drsSupabase.storage
+        .from(bucket)
+        .getPublicUrl(art.image_path);
+
+      const card = document.createElement("article");
+      card.className = "art-card";
+
+      const image = document.createElement("img");
+      image.src = imageData.publicUrl;
+      image.alt = art.title;
+      image.loading = "lazy";
+      image.style.width = "100%";
+      image.style.height = "220px";
+      image.style.objectFit = "cover";
+
+      const info = document.createElement("div");
+      info.className = "art-info";
+
+      const title = document.createElement("h3");
+      title.textContent = art.title;
+
+      const artist = document.createElement("p");
+      artist.textContent = `Artist: ${art.artist_name}`;
+
+      const category = document.createElement("p");
+      category.textContent = `Category: ${art.category}`;
+
+      const description = document.createElement("p");
+      description.textContent = art.description || "";
+
+      info.append(title, artist, category, description);
+      card.append(image, info);
+      gallery.appendChild(card);
+    });
+  }
+
+  // Upload artwork
+  uploadForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const title = document.getElementById("art-title").value.trim();
+    const artist = document.getElementById("art-artist").value.trim();
+    const category = document.getElementById("art-category").value;
+    const description = document.getElementById("art-description").value.trim();
+    const file = document.getElementById("art-image").files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      status.textContent = "Only JPG, PNG and WebP images are allowed.";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      status.textContent = "Image must be smaller than 5 MB.";
+      return;
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const imagePath = `${crypto.randomUUID()}-${safeName}`;
+
+    uploadButton.disabled = true;
+    status.textContent = "Uploading artwork...";
+
+    try {
+      const { error: uploadError } = await drsSupabase.storage
+        .from(bucket)
+        .upload(imagePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: insertError } = await drsSupabase
+        .from("drs_artworks")
+        .insert([{
+          title,
+          artist_name: artist,
+          category,
+          description,
+          image_path: imagePath
+        }]);
+
+      if (insertError) {
+        await drsSupabase.storage.from(bucket).remove([imagePath]);
+        throw insertError;
+      }
+
+      status.textContent = "Artwork uploaded successfully!";
+      uploadForm.reset();
+      await loadArtworks();
+
+    } catch (error) {
+      console.error("DRS artwork upload:", error);
+      status.textContent = "Upload failed: " + error.message;
+    } finally {
+      uploadButton.disabled = false;
+    }
+  });
+
+  loadArtworks();
+});
