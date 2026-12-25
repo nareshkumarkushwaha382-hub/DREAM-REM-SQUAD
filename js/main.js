@@ -273,63 +273,167 @@ document.addEventListener("DOMContentLoaded", () => {
   const bucket = "drs-artworks";
 
   // Load public artworks
-  async function loadArtworks() {
-    gallery.innerHTML = "<p>Loading artworks...</p>";
 
-    const { data, error } = await drsSupabase
-      .from("drs_artworks")
-      .select("*")
-      .order("created_at", { ascending: false });
+async function loadArtworks() {
+  gallery.innerHTML = "<p>Loading artworks...</p>";
 
-    if (error) {
-      console.error(error);
-      gallery.innerHTML = "<p>Could not load artworks.</p>";
-      return;
-    }
+  const { data, error } = await drsSupabase
+    .from("drs_artworks")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-    if (!data.length) {
-      gallery.innerHTML = "<p>No artworks yet. Be the first to share!</p>";
-      return;
-    }
-
-    gallery.innerHTML = "";
-
-    data.forEach(art => {
-      const { data: imageData } = drsSupabase.storage
-        .from(bucket)
-        .getPublicUrl(art.image_path);
-
-      const card = document.createElement("article");
-      card.className = "art-card";
-
-      const image = document.createElement("img");
-      image.src = imageData.publicUrl;
-      image.alt = art.title;
-      image.loading = "lazy";
-      image.style.width = "100%";
-      image.style.height = "220px";
-      image.style.objectFit = "cover";
-
-      const info = document.createElement("div");
-      info.className = "art-info";
-
-      const title = document.createElement("h3");
-      title.textContent = art.title;
-
-      const artist = document.createElement("p");
-      artist.textContent = `Artist: ${art.artist_name}`;
-
-      const category = document.createElement("p");
-      category.textContent = `Category: ${art.category}`;
-
-      const description = document.createElement("p");
-      description.textContent = art.description || "";
-
-      info.append(title, artist, category, description);
-      card.append(image, info);
-      gallery.appendChild(card);
-    });
+  if (error) {
+    console.error(error);
+    gallery.innerHTML = "<p>Could not load artworks.</p>";
+    return;
   }
+
+  if (!data.length) {
+    gallery.innerHTML = "<p>No artworks yet. Be the first to share!</p>";
+    return;
+  }
+
+  gallery.innerHTML = "";
+
+  data.forEach(art => {
+    const { data: imageData } = drsSupabase.storage
+      .from("drs-artworks")
+      .getPublicUrl(art.image_path);
+
+    const card = document.createElement("article");
+    card.className = "art-card";
+    card.dataset.category = art.category;
+    card.dataset.title = art.title.toLowerCase();
+    card.dataset.artist = art.artist_name.toLowerCase();
+
+    const image = document.createElement("img");
+    image.src = imageData.publicUrl;
+    image.alt = art.title;
+    image.loading = "lazy";
+    image.style.width = "100%";
+    image.style.height = "220px";
+    image.style.objectFit = "cover";
+
+    const info = document.createElement("div");
+    info.className = "art-info";
+
+    const title = document.createElement("h3");
+    title.textContent = art.title;
+
+    const artist = document.createElement("p");
+    artist.textContent = `Artist: ${art.artist_name}`;
+
+    const category = document.createElement("p");
+    category.textContent = `Category: ${art.category}`;
+
+    info.append(title, artist, category);
+    card.append(image, info);
+    gallery.appendChild(card);
+  });
+
+  applyArtFilters();
+}
+
+// Search and category filters
+let activeArtFilter = "all";
+
+function applyArtFilters() {
+  const search = document
+    .getElementById("art-search")
+    ?.value.trim().toLowerCase() || "";
+
+  gallery.querySelectorAll(".art-card").forEach(card => {
+    const matchesCategory =
+      activeArtFilter === "all" ||
+      card.dataset.category === activeArtFilter;
+
+    const matchesSearch =
+      card.dataset.title.includes(search) ||
+      card.dataset.artist.includes(search);
+
+    card.style.display =
+      matchesCategory && matchesSearch ? "" : "none";
+  });
+}
+
+document.getElementById("filter-buttons")
+  ?.addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+
+    activeArtFilter = button.dataset.filter;
+
+    document.querySelectorAll("#filter-buttons button")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    applyArtFilters();
+  });
+
+document.getElementById("art-search")
+  ?.addEventListener("input", applyArtFilters);
+
+// Full-size artwork preview
+gallery.addEventListener("click", event => {
+  const card = event.target.closest(".art-card");
+  if (!card) return;
+
+  const image = card.querySelector("img");
+  if (!image) return;
+
+  const modal = document.getElementById("art-modal");
+  if (!modal) return;
+
+  const preview = modal.querySelector(".art-placeholder");
+
+  if (preview) {
+    preview.innerHTML = "";
+
+    const fullImage = document.createElement("img");
+    fullImage.src = image.src;
+    fullImage.alt = image.alt;
+    fullImage.style.width = "100%";
+    fullImage.style.maxHeight = "70vh";
+    fullImage.style.objectFit = "contain";
+
+    preview.appendChild(fullImage);
+  }
+
+  document.getElementById("modal-title").textContent =
+    card.querySelector("h3").textContent;
+
+  document.getElementById("modal-artist").textContent =
+    card.querySelector(".art-info p").textContent;
+
+  document.getElementById("modal-source").textContent =
+    "Shared with the DRS community";
+
+  modal.classList.add("active");
+});
+
+// Close preview
+document.getElementById("modal-close")
+  ?.addEventListener("click", () => {
+    document.getElementById("art-modal")
+      ?.classList.remove("active");
+  });
+
+document.getElementById("art-modal")
+  ?.addEventListener("click", event => {
+    if (event.target.id === "art-modal") {
+      event.currentTarget.classList.remove("active");
+    }
+  });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    document.getElementById("art-modal")
+      ?.classList.remove("active");
+  }
+});
+
+ 
+
 
   // Upload artwork
   uploadForm.addEventListener("submit", async (event) => {
