@@ -125,7 +125,55 @@
         <input type="text" id="art-search" placeholder="Search title or artist..." style="padding: 0.5rem 1rem; background: var(--surface-glass); border: 1px solid var(--border); border-radius: 0.5rem; color: var(--text); outline: none; font-size: 0.9rem; width: 245px;">
       </div>
     </div>
+<section class="upload-section">
+  <h2>Share Your Artwork</h2>
+  <p>Share your Rem fan art with the DRS community!</p>
 
+  <form id="art-upload-form">
+    <input
+      type="text"
+      id="art-title"
+      placeholder="Artwork title"
+      maxlength="60"
+      required
+    >
+
+    <input
+      type="text"
+      id="art-artist"
+      placeholder="Artist name"
+      maxlength="30"
+      required
+    >
+
+    <select id="art-category" required>
+      <option value="">Choose category</option>
+      <option value="maid">Maid</option>
+      <option value="combat">Combat</option>
+      <option value="casual">Casual</option>
+      <option value="other">Other</option>
+    </select>
+
+    <textarea
+      id="art-description"
+      placeholder="Artwork description (optional)"
+      maxlength="300"
+    ></textarea>
+
+    <input
+      type="file"
+      id="art-image"
+      accept="image/jpeg,image/png,image/webp"
+      required
+    >
+
+    <button type="submit" id="art-upload-btn">
+      Upload Artwork
+    </button>
+
+    <p id="art-upload-status" aria-live="polite"></p>
+  </form>
+</section>
     <!-- Gallery Grid (Using Placeholders instead of Copyrighted Art) -->
     <div class="gallery-grid" id="gallery-grid">
       <!-- Art Item 1 -->
@@ -194,6 +242,7 @@
   </footer>
 
   <button id="back-to-top" aria-label="Back to top">&uarr;</button>
-  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
