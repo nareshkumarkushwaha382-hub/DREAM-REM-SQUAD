@@ -100,3 +100,54 @@ document.getElementById("admin-logout").addEventListener("click", async () => {
 // =====================================
 
 verifyAdmin();
+// =====================================
+// CREATE NEW EVENT
+// =====================================
+
+const eventForm = document.getElementById("event-form");
+const eventMessage = document.getElementById("event-status-message");
+
+eventForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  eventMessage.textContent = "Creating event...";
+
+  const title = document.getElementById("event-title").value.trim();
+  const description = document.getElementById("event-description").value.trim();
+  const category = document.getElementById("event-category").value;
+  const startDate = document.getElementById("event-start").value;
+  const endDate = document.getElementById("event-end").value;
+  const rules = document.getElementById("event-rules").value.trim();
+  const status = document.getElementById("event-status").value;
+
+  if (new Date(endDate) <= new Date(startDate)) {
+    eventMessage.textContent = "End date must be after start date.";
+    return;
+  }
+
+  const eventData = {
+    title,
+    description,
+    category,
+    start_date: new Date(startDate).toISOString(),
+    end_date: new Date(endDate).toISOString(),
+    rules,
+    status
+  };
+
+  const { error } = await adminSupabase
+    .from("drs_events")
+    .insert([eventData]);
+
+  if (error) {
+    console.error("Event creation error:", error);
+    eventMessage.textContent = "Failed to create event. " + error.message;
+    return;
+  }
+
+  eventMessage.textContent = "Event created successfully!";
+
+  eventForm.reset();
+
+  loadAdminEvents();
+});
