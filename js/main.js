@@ -199,7 +199,12 @@ document.addEventListener("DOMContentLoaded", () => {
   .from("drs_members")
   .insert([member]);
 
-      if (error) throw error;
+   if (error) {
+  if (error.code === "23505") {
+    throw new Error("This username is already registered!");
+  }
+  throw error;
+}
 
    
 
