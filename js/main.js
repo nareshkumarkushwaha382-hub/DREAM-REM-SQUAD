@@ -490,3 +490,94 @@ function updateDRSClock() {
 
 updateDRSClock();
 setInterval(updateDRSClock, 1000);
+
+// =====================================
+// DRS COMMUNITY WALLPAPER UPLOAD
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("wallpaperUploadForm");
+
+  if (!form) return;
+
+  const titleInput = document.getElementById("wallpaperTitle");
+  const artistInput = document.getElementById("wallpaperArtist");
+  const categoryInput = document.getElementById("wallpaperCategory");
+  const descriptionInput = document.getElementById("wallpaperDescription");
+  const fileInput = document.getElementById("wallpaperFile");
+  const uploadButton = document.getElementById("wallpaperUploadBtn");
+  const status = document.getElementById("wallpaperUploadStatus");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+      status.textContent = "Please choose a wallpaper.";
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      status.textContent = "Only JPG, PNG and WebP images are allowed.";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      status.textContent = "Image must be smaller than 10 MB.";
+      return;
+    }
+
+    const title = titleInput.value.trim();
+    const artist = artistInput.value.trim();
+
+    if (title.length < 2 || artist.length < 2) {
+      status.textContent = "Title and name must contain at least 2 characters.";
+      return;
+    }
+
+    uploadButton.disabled = true;
+    uploadButton.textContent = "Uploading...";
+    status.textContent = "Uploading your wallpaper...";
+
+    try {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const filePath = `${crypto.randomUUID()}.${extension}`;
+
+      // Upload image to Supabase Storage
+      const { error: uploadError } = await drsSupabase.storage
+        .from("drs-wallpapers")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      // Save wallpaper information
+      const { error: databaseError } = await drsSupabase
+        .from("drs_wallpapers")
+        .insert({
+          title,
+          artist_name: artist,
+          category: categoryInput.value,
+          image_path: filePath,
+          description: descriptionInput.value.trim() || null
+        });
+
+      if (databaseError) throw databaseError;
+
+      status.textContent = "Wallpaper uploaded successfully!";
+      form.reset();
+
+    } catch (error) {
+      console.error("DRS Wallpaper Upload Error:", error);
+      status.textContent = `Upload failed: ${error.message}`;
+    } finally {
+      uploadButton.disabled = false;
+      uploadButton.textContent = "Upload Wallpaper";
+    }
+  });
+});
