@@ -78,7 +78,32 @@ async function loadPublicEvents() {
              </div>`
           : ""
       }
+${
+  ["upcoming", "ongoing"].includes(event.status)
+    ? `
+      <div class="event-registration">
+        <h3>Join This Event</h3>
 
+        <form class="event-register-form" data-event-id="${event.id}">
+          <input
+            type="text"
+            name="display_name"
+            placeholder="Your DRS display name"
+            minlength="2"
+            maxlength="30"
+            required
+          >
+
+          <button type="submit" class="btn btn-primary">
+            Register Now
+          </button>
+        </form>
+
+        <p class="registration-message" aria-live="polite"></p>
+      </div>
+    `
+    : `<p class="event-closed">Registration closed.</p>`
+}
     </article>
   `).join("");
 }
