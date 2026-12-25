@@ -1,0 +1,208 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRS Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <style>
+    .admin-container {
+      max-width: 850px;
+      margin: 60px auto;
+      padding: 24px;
+    }
+
+    .admin-panel {
+      background: var(--card-bg, #111827);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 25px;
+    }
+
+    .admin-panel h2 {
+      margin-bottom: 20px;
+    }
+
+    .admin-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .admin-form input,
+    .admin-form textarea,
+    .admin-form select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: white;
+    }
+
+    .admin-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .admin-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    #admin-dashboard {
+      display: none;
+    }
+
+    .admin-event {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      DRS <span>// ADMIN</span>
+    </a>
+    <a href="events.html">Back to Events</a>
+  </div>
+</header>
+
+<main class="admin-container">
+
+  <div class="section-header">
+    <span class="badge">Restricted Area</span>
+    <h1>DRS Admin Dashboard</h1>
+    <p>Manage Dream Rem Squad community events.</p>
+  </div>
+
+  <!-- Login -->
+  <section id="admin-login" class="admin-panel">
+    <h2>Admin Login</h2>
+
+    <form id="admin-login-form" class="admin-form">
+      <input
+        type="email"
+        id="admin-email"
+        placeholder="Admin email"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        id="admin-password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" class="btn btn-primary">
+        Login
+      </button>
+    </form>
+
+    <p id="login-status" class="admin-status" aria-live="polite"></p>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="admin-dashboard">
+
+    <div class="admin-panel">
+      <h2>Create Event</h2>
+
+      <form id="event-form" class="admin-form">
+
+        <input
+          type="text"
+          id="event-title"
+          placeholder="Event title"
+          maxlength="100"
+          required
+        >
+
+        <textarea
+          id="event-description"
+          placeholder="Event description"
+          required
+        ></textarea>
+
+        <select id="event-category" required>
+          <option value="community">Community</option>
+          <option value="art">Art Challenge</option>
+          <option value="wallpaper">Wallpaper</option>
+          <option value="anniversary">Anniversary</option>
+        </select>
+
+        <input
+          type="datetime-local"
+          id="event-start"
+          required
+        >
+
+        <input
+          type="datetime-local"
+          id="event-end"
+          required
+        >
+
+        <textarea
+          id="event-rules"
+          placeholder="Event rules"
+        ></textarea>
+
+        <select id="event-status">
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+          Create Event
+        </button>
+
+      </form>
+
+      <p id="event-status-message" class="admin-status"
+         aria-live="polite"></p>
+    </div>
+
+    <div class="admin-panel">
+      <h2>Manage Events</h2>
+      <div id="admin-events-list">
+        Loading events...
+      </div>
+    </div>
+
+    <button id="admin-logout" class="btn btn-outline">
+      Logout
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">DREAM REM SQUAD // DRS</div>
+    <p class="footer-copyright">
+      Authorized administrators only.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</body>
+</html>
+```
