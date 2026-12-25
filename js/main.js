@@ -3,6 +3,14 @@
    Handles Mobile Navigation, Spoiler Reveals, Gallery Filters/Search,
    Lightbox Modals, and Back-to-Top Behavior. No external backend required.
    ========================================================================== */
+// =====================================
+// DRS SUPABASE CONNECTION
+// =====================================
+
+const drsSupabase = window.supabase.createClient(
+  "https://ohahrjzmrtubhfbbcybj.supabase.co",
+  "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
+);
 
 document.addEventListener('DOMContentLoaded', () => {
   const hamburgerBtn = document.getElementById('hamburger-btn');
@@ -167,14 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-// =====================================
-// DRS SUPABASE CONNECTION
-// =====================================
 
-const drsSupabase = window.supabase.createClient(
-  "https://ohahrjzmrtubhfbbcybj.supabase.co",
-  "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
-);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
