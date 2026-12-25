@@ -190,10 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
     button.textContent = "Registering...";
 
     try {
-      const { data, error } = await drsSupabase
-        .from("drs_members")
-        .insert([member])
-        .select();
+      const { error } = await drsSupabase
+  .from("drs_members")
+  .insert([member]);
 
       if (error) throw error;
 
