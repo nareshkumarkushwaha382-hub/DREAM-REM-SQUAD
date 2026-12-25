@@ -167,10 +167,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const drsSupabase = window.supabase.createClient(
-    "https://ohahrjzmrtubhfbbcybj.supabase.co",
-    "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
-  );
+// =====================================
+// DRS SUPABASE CONNECTION
+// =====================================
+
+const drsSupabase = window.supabase.createClient(
+  "https://ohahrjzmrtubhfbbcybj.supabase.co",
+  "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
+);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
