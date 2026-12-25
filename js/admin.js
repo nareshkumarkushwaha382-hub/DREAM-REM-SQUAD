@@ -100,17 +100,124 @@ document.getElementById("admin-logout").addEventListener("click", async () => {
 // =====================================
 
 verifyAdmin();
+
 // =====================================
-// CREATE NEW EVENT
+// EVENT MANAGEMENT
 // =====================================
 
 const eventForm = document.getElementById("event-form");
 const eventMessage = document.getElementById("event-status-message");
+const eventsList = document.getElementById("admin-events-list");
+
+let editingEventId = null;
+
+// Add Cancel Edit button
+const cancelEditButton = document.createElement("button");
+cancelEditButton.type = "button";
+cancelEditButton.textContent = "Cancel Edit";
+cancelEditButton.className = "btn btn-outline";
+cancelEditButton.hidden = true;
+
+eventForm.appendChild(cancelEditButton);
+
+
+// =====================================
+// HTML SAFETY
+// =====================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+
+// =====================================
+// DATE HELPERS
+// =====================================
+
+function toLocalDateTime(value) {
+  const date = new Date(value);
+  const offset = date.getTimezoneOffset() * 60000;
+
+  return new Date(date.getTime() - offset)
+    .toISOString()
+    .slice(0, 16);
+}
+
+
+// =====================================
+// LOAD EVENTS
+// =====================================
+
+async function loadAdminEvents() {
+  eventsList.textContent = "Loading events...";
+
+  const { data, error } = await adminSupabase
+    .from("drs_events")
+    .select("*")
+    .order("start_date", { ascending: true });
+
+  if (error) {
+    console.error(error);
+    eventsList.textContent = "Could not load events.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    eventsList.textContent = "No events found.";
+    return;
+  }
+
+  eventsList.innerHTML = data.map(event => `
+    <div class="admin-event">
+      <h3>${escapeHTML(event.title)}</h3>
+
+      <p>${escapeHTML(event.category)} |
+         ${escapeHTML(event.status)}</p>
+
+      <p>${escapeHTML(event.description)}</p>
+
+      <p>
+        Start: ${escapeHTML(new Date(event.start_date).toLocaleString())}
+      </p>
+
+      <p>
+        End: ${escapeHTML(new Date(event.end_date).toLocaleString())}
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-action="edit"
+        data-id="${event.id}">
+        Edit
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline"
+        data-action="delete"
+        data-id="${event.id}">
+        Delete
+      </button>
+    </div>
+  `).join("");
+}
+
+
+// =====================================
+// CREATE / UPDATE EVENT
+// =====================================
 
 eventForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  eventMessage.textContent = "Creating event...";
+  eventMessage.textContent = "Saving event...";
 
   const title = document.getElementById("event-title").value.trim();
   const description = document.getElementById("event-description").value.trim();
@@ -135,19 +242,123 @@ eventForm.addEventListener("submit", async (e) => {
     status
   };
 
-  const { error } = await adminSupabase
-    .from("drs_events")
-    .insert([eventData]);
+  let result;
 
-  if (error) {
-    console.error("Event creation error:", error);
-    eventMessage.textContent = "Failed to create event. " + error.message;
+  if (editingEventId !== null) {
+    result = await adminSupabase
+      .from("drs_events")
+      .update(eventData)
+      .eq("id", editingEventId);
+  } else {
+    result = await adminSupabase
+      .from("drs_events")
+      .insert([eventData]);
+  }
+
+  if (result.error) {
+    console.error(result.error);
+    eventMessage.textContent = "Error: " + result.error.message;
     return;
   }
 
-  eventMessage.textContent = "Event created successfully!";
+  eventMessage.textContent =
+    editingEventId !== null
+      ? "Event updated successfully!"
+      : "Event created successfully!";
 
+  resetEventForm();
+  await loadAdminEvents();
+});
+
+
+// =====================================
+// RESET FORM
+// =====================================
+
+function resetEventForm() {
+  editingEventId = null;
   eventForm.reset();
 
-  loadAdminEvents();
+  eventForm.querySelector('button[type="submit"]').textContent =
+    "Create Event";
+
+  cancelEditButton.hidden = true;
+}
+
+cancelEditButton.addEventListener("click", () => {
+  resetEventForm();
+  eventMessage.textContent = "Edit cancelled.";
+});
+
+
+// =====================================
+// EDIT / DELETE EVENTS
+// =====================================
+
+eventsList.addEventListener("click", async (e) => {
+  const button = e.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === "edit") {
+    const { data: event, error } = await adminSupabase
+      .from("drs_events")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error || !event) {
+      alert("Could not load this event.");
+      return;
+    }
+
+    editingEventId = event.id;
+
+    document.getElementById("event-title").value = event.title;
+    document.getElementById("event-description").value = event.description;
+    document.getElementById("event-category").value = event.category;
+    document.getElementById("event-start").value =
+      toLocalDateTime(event.start_date);
+    document.getElementById("event-end").value =
+      toLocalDateTime(event.end_date);
+    document.getElementById("event-rules").value = event.rules || "";
+    document.getElementById("event-status").value = event.status;
+
+    eventForm.querySelector('button[type="submit"]').textContent =
+      "Save Changes";
+
+    cancelEditButton.hidden = false;
+    eventMessage.textContent = "Editing: " + event.title;
+
+    eventForm.scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (action === "delete") {
+    const confirmed = confirm(
+      "Are you sure you want to delete this event?"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await adminSupabase
+      .from("drs_events")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error(error);
+      alert("Could not delete event: " + error.message);
+      return;
+    }
+
+    if (String(editingEventId) === String(id)) {
+      resetEventForm();
+    }
+
+    eventMessage.textContent = "Event deleted successfully!";
+    await loadAdminEvents();
+  }
 });
