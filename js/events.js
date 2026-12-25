@@ -109,3 +109,50 @@ ${
 }
 
 loadPublicEvents();
+// =====================================
+// EVENT REGISTRATION
+// =====================================
+
+eventsGrid.addEventListener("submit", async (e) => {
+  const form = e.target.closest(".event-register-form");
+
+  if (!form) return;
+
+  e.preventDefault();
+
+  const button = form.querySelector('button[type="submit"]');
+  const message = form.nextElementSibling;
+
+  const displayName = form.elements.display_name.value.trim();
+  const eventId = Number(form.dataset.eventId);
+
+  if (displayName.length < 2 || displayName.length > 30) {
+    message.textContent = "Name must contain 2-30 characters.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Submitting registration...";
+
+  const { error } = await eventsSupabase
+    .from("drs_event_registrations")
+    .insert({
+      event_id: eventId,
+      display_name: displayName
+    });
+
+  button.disabled = false;
+
+  if (error) {
+    console.error("Registration error:", error);
+
+    message.textContent = error.code === "23505"
+      ? "This name is already registered!"
+      : "Registration failed. Please try again.";
+
+    return;
+  }
+
+  message.textContent = "Registration successful!";
+  form.reset();
+});
