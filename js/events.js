@@ -1,0 +1,86 @@
+// =====================================
+// DREAM REM SQUAD - PUBLIC EVENTS
+// =====================================
+
+const eventsSupabase = window.supabase.createClient(
+  "https://ohahrjzmrtubhfbbcybj.supabase.co",
+  "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
+);
+
+const eventsGrid = document.getElementById("events-grid");
+
+function escapeEventHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function formatEventDate(date) {
+  return new Date(date).toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+async function loadPublicEvents() {
+  eventsGrid.textContent = "Loading events...";
+
+  const { data, error } = await eventsSupabase
+    .from("drs_events")
+    .select("*")
+    .order("start_date", { ascending: true });
+
+  if (error) {
+    console.error("Events loading error:", error);
+    eventsGrid.textContent = "Unable to load events. Please try again later.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    eventsGrid.textContent = "No events scheduled yet. Stay tuned!";
+    return;
+  }
+
+  eventsGrid.innerHTML = data.map(event => `
+    <article class="event-card">
+
+      <span class="event-category">
+        ${escapeEventHTML(event.category)}
+      </span>
+
+      <h2>${escapeEventHTML(event.title)}</h2>
+
+      <p>${escapeEventHTML(event.description)}</p>
+
+      <div class="event-details">
+        <p><strong>Starts:</strong>
+          ${escapeEventHTML(formatEventDate(event.start_date))}
+        </p>
+
+        <p><strong>Ends:</strong>
+          ${escapeEventHTML(formatEventDate(event.end_date))}
+        </p>
+
+        <p><strong>Status:</strong>
+          ${escapeEventHTML(event.status)}
+        </p>
+      </div>
+
+      ${
+        event.rules
+          ? `<div class="event-rules">
+               <h3>Event Rules</h3>
+               <p>${escapeEventHTML(event.rules).replace(/\n/g, "<br>")}</p>
+             </div>`
+          : ""
+      }
+
+    </article>
+  `).join("");
+}
+
+loadPublicEvents();
