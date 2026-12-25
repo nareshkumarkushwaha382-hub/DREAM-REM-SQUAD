@@ -447,3 +447,34 @@ document.addEventListener("keydown", event => {
 
   loadArtworks();
 });
+// =====================================
+// DRS LIVE CLOCK
+// =====================================
+
+function updateDRSClock() {
+  const timeElement = document.getElementById("drs-clock-time");
+  const dateElement = document.getElementById("drs-clock-date");
+
+  if (!timeElement || !dateElement) return;
+
+  const now = new Date();
+
+  timeElement.textContent = now.toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+
+  dateElement.textContent = now.toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+updateDRSClock();
+setInterval(updateDRSClock, 1000);
