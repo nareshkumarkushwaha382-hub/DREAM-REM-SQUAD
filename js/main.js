@@ -244,8 +244,5 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   updateDRSMemberCount();
-
-  // Refresh every 30 seconds
   setInterval(updateDRSMemberCount, 30000);
 });
-
