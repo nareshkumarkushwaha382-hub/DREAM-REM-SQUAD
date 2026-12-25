@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (error) throw error;
 
-      console.log("DRS registration successful:", data);
+   
 
       message.textContent =
         "Welcome to DREAM REM SQUAD! Registration successful.";
