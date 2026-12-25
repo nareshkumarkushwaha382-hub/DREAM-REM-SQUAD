@@ -621,3 +621,30 @@ footer strong {
   padding-top: 15px;
   border-top: 1px solid var(--border);
 }
+.event-registration {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.event-register-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.event-register-form input {
+  flex: 1;
+  min-width: 150px;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: white;
+}
+
+.registration-message {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
