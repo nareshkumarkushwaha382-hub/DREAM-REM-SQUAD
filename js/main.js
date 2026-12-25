@@ -41,25 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const filterButtons = document.querySelectorAll('#filter-buttons button');
-  const artCards = document.querySelectorAll('.art-card');
-  const artSearchInput = document.getElementById('art-search');
-
-  function filterGallery() {
-    const activeBtn = document.querySelector('#filter-buttons button.active');
-    const categoryFilter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
-    const query = artSearchInput ? artSearchInput.value.toLowerCase().trim() : '';
-
-    artCards.forEach(card => {
-      const category = card.getAttribute('data-category') || '';
-      const title = (card.getAttribute('data-title') || '').toLowerCase();
-      const artist = (card.getAttribute('data-artist') || '').toLowerCase();
-      const matchesCat = categoryFilter === 'all' || category === categoryFilter;
-      const matchesText = title.includes(query) || artist.includes(query);
-      card.style.display = matchesCat && matchesText ? 'block' : 'none';
-    });
-  }
-
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       filterButtons.forEach(b => b.classList.remove('active'));
