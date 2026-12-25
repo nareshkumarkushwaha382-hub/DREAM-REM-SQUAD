@@ -151,71 +151,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// DRS Membership Registration
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("drs-join-form");
-  if (!form) return;
-
-  const message = document.getElementById("drs-join-message");
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const member = {
-      id: "DRS-" + Date.now(),
-      username: form.elements.username.value.trim(),
-      country: form.elements.country.value.trim(),
-      email: form.elements.email.value.trim(),
-      interest: form.elements.interest.value,
-      joinedAt: new Date().toISOString()
-    };
-
-    try {
-      const members = JSON.parse(
-        localStorage.getItem("drs_members") || "[]"
-      );
-
-      if (!Array.isArray(members)) {
-        throw new Error("Invalid member data");
-      }
-
-      members.push(member);
-      localStorage.setItem("drs_members", JSON.stringify(members));
-
-      message.textContent =
-        "Welcome to DREAM REM SQUAD! Your registration is saved on this device.";
-
-      message.style.color = "var(--primary)";
-      form.reset();
-
-    } catch (error) {
-      console.error("DRS registration error:", error);
-      message.textContent =
-        "Registration could not be saved. Please try again.";
-      message.style.color = "red";
-    }
-  });
-});
-
 /* =================================
    DRS SUPABASE MEMBERSHIP SYSTEM
 ================================= */
-
-const DRS_SUPABASE_URL = "https://ohahrjzmrtubhfbbcybj.supabase.co";
-const DRS_SUPABASE_KEY = "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7";
-
-const drsSupabase = window.supabase.createClient(
-  DRS_SUPABASE_URL,
-  DRS_SUPABASE_KEY
-);
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("drs-join-form");
   const message = document.getElementById("drs-join-message");
 
   if (!form || !message) return;
+
+  if (!window.supabase) {
+    console.error("Supabase library not loaded.");
+    message.textContent = "Registration system unavailable.";
+    return;
+  }
+
+  const drsSupabase = window.supabase.createClient(
+    "https://ohahrjzmrtubhfbbcybj.supabase.co",
+    "sb_publishable_ldxtTcc_MrVM0FOTXCkQ9w_Vrvy1YF7"
+  );
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -235,11 +190,14 @@ document.addEventListener("DOMContentLoaded", () => {
     button.textContent = "Registering...";
 
     try {
-      const { error } = await drsSupabase
-        .from("members")
-        .insert([member]);
+      const { data, error } = await drsSupabase
+        .from("drs_members")
+        .insert([member])
+        .select();
 
       if (error) throw error;
+
+      console.log("DRS registration successful:", data);
 
       message.textContent =
         "Welcome to DREAM REM SQUAD! Registration successful.";
@@ -251,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("DRS Registration Error:", error);
 
       message.textContent =
-        "Registration failed. Please try again.";
+        "Registration failed: " + error.message;
 
       message.style.color = "red";
 
@@ -261,7 +219,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-
 // =====================================
 // DRS LIVE MEMBER COUNTER
 // =====================================
