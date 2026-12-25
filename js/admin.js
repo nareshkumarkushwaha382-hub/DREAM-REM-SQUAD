@@ -49,6 +49,7 @@ function showLogin() {
 function showDashboard() {
   loginSection.style.display = "none";
   dashboard.style.display = "block";
+  loadAdminEvents();
 }
 
 
