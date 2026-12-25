@@ -1,53 +1,162 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>History | Dream Rem Squad</title>
-  <meta name="description" content="Timeline history showing the growth and milestones of Dream Rem Squad.">
+
+  <title>Our History | Dream Rem Squad</title>
+  <meta name="description" content="Explore the history, milestones, and growth of Dream Rem Squad.">
+
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
   <style>
+    .history-hero {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+    }
+
+    .history-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .history-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-section {
+      padding: 2rem 1rem 5rem;
+    }
+
     .timeline {
       position: relative;
       max-width: 800px;
-      margin: 3rem auto 0 auto;
-      padding-left: 2rem;
+      margin: 2rem auto;
+      padding-left: 2.5rem;
     }
+
     .timeline::before {
-      content: '';
+      content: "";
       position: absolute;
-      top: 0; left: 7px;
-      width: 2px; height: 100%;
+      left: 9px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
       background: var(--border);
     }
+
     .timeline-item {
       position: relative;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
+      padding: 1.5rem;
+      background: var(--surface, rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
+
     .timeline-item::before {
-      content: '';
+      content: "";
       position: absolute;
-      top: 4px; left: -2rem;
-      width: 14px; height: 14px;
+      left: -2.5rem;
+      top: 1.7rem;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--primary);
+      border: 3px solid var(--background);
       box-shadow: var(--glow);
-      border: 2px solid var(--background);
+    }
+
+    .timeline-item h2 {
+      font-size: 1.35rem;
+      margin: 0.8rem 0;
+      color: var(--text);
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-date {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .timeline-quote {
+      display: block;
+      margin-top: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .future-item {
+      opacity: 0.75;
+      border-style: dashed;
+    }
+
+    .history-ending {
+      text-align: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .history-ending h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .history-ending p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .timeline {
+        padding-left: 2rem;
+      }
+
+      .timeline-item {
+        padding: 1.1rem;
+      }
+
+      .timeline-item::before {
+        left: -2rem;
+      }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
+
 <body>
 
+  <!-- NAVIGATION -->
   <header class="navbar">
     <div class="nav-container">
+
       <a href="index.html" class="nav-brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
         DRS <span>// REM SQUAD</span>
       </a>
-      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">&#9776;</button>
+
+      <button class="hamburger" id="hamburger-btn"
+        aria-label="Toggle Navigation">
+        &#9776;
+      </button>
+
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="join.html" class="btn btn-primary btn-sm">Join DRS</a></li>
         <li><a href="archive.html">Rem Archive</a></li>
@@ -55,35 +164,113 @@
         <li><a href="wallpapers.html">Wallpapers</a></li>
         <li><a href="events.html">Events</a></li>
         <li><a href="rules.html">Rules</a></li>
-        <li><a href="history.html">History</a></li>
+        <li><a href="history.html" class="active">History</a></li>
         <li><a href="community.html">Community</a></li>
-         <li><a href="admin.html">admin</a></li>
-      <!-- Year 2026 -->
-      <div class="timeline-item">
-        <span class="badge" style="margin-bottom: 0.5rem;">2026</span>
-        <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--text);">Foundation & v1 Launch</h3>
-        <p style="margin-bottom: 1rem;">Dream Rem Squad concept officially conceived. The static worldwide community website foundation is established, bringing together core archives, art galleries, governance codes, and event structures.</p>
-        <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">"DREAM REM SQUAD WAS HERE."</span>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+
+    <section class="history-hero">
+      <h1>Our History</h1>
+      <p>
+        Every community begins with an idea.
+        This is the story of Dream Rem Squad, its beginnings,
+        milestones, and the journey ahead.
+      </p>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+
+      <div class="timeline">
+
+        <!-- 2026 -->
+        <article class="timeline-item">
+
+          <span class="timeline-date">2026</span>
+
+          <h2>Foundation &amp; Version 1 Launch</h2>
+
+          <p>
+            The Dream Rem Squad concept was officially conceived.
+            The foundation of a worldwide Rem fan community was
+            established, bringing together archives, fan art,
+            wallpapers, community membership, and events.
+          </p>
+
+          <span class="timeline-quote">
+            "DREAM REM SQUAD WAS HERE."
+          </span>
+
+        </article>
+
+        <!-- Future -->
+        <article class="timeline-item future-item">
+
+          <span class="timeline-date">FUTURE MILESTONE</span>
+
+          <h2>Global Community Expansion</h2>
+
+          <p>
+            Future milestones will document community growth,
+            collaborative art projects, major events, and
+            achievements reached by DRS members.
+          </p>
+
+        </article>
+
       </div>
 
-      <!-- Future Milestones Placeholder -->
-      <div class="timeline-item">
-        <span class="badge" style="margin-bottom: 0.5rem; background: rgba(148, 163, 184, 0.1); color: var(--muted); border-color: var(--border);">Future Milestone</span>
-        <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--muted);">Global Community Expansion</h3>
-        <p style="color: rgba(148, 163, 184, 0.7);">Future entries, major community milestones, collaborative art anthologies, and membership thresholds will be recorded here as they occur.</p>
-      </div>
-    </div>
+    </section>
+
+    <!-- ENDING -->
+    <section class="history-ending">
+
+      <h2>The Journey Continues</h2>
+
+      <p>
+        This history is still being written.
+        Every contribution and every milestone becomes
+        part of the Dream Rem Squad story.
+      </p>
+
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <div class="footer-content">
-      <div class="footer-brand">DREAM REM SQUAD // DRS</div>
-      <p class="footer-notice">Dream Rem Squad is a fan-made community and is not officially affiliated with the creators, publishers, animation studios (White Fox / Kadokawa), or any rights holders of Re:ZERO - Starting Life in Another World.</p>
-      <p class="footer-copyright">&copy; 2026 Dream Rem Squad. All rights reserved. "DREAM REM SQUAD WAS HERE."</p>
+
+      <div class="footer-brand">
+        DREAM REM SQUAD // DRS
+      </div>
+
+      <p class="footer-notice">
+        Dream Rem Squad is a fan-made community and is not
+        officially affiliated with the creators, publishers,
+        animation studios (White Fox / Kadokawa), or any rights
+        holders of Re:ZERO - Starting Life in Another World.
+      </p>
+
+      <p class="footer-copyright">
+        &copy; 2026 Dream Rem Squad. All rights reserved.
+        "DREAM REM SQUAD WAS HERE."
+      </p>
+
     </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <button id="back-to-top" aria-label="Back to top">
+    &uarr;
+  </button>
+
   <script src="js/main.js"></script>
+
 </body>
 </html>
