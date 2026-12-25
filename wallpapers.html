@@ -73,6 +73,71 @@
       <p>Clean, night-sky inspired desktop and phone wallpapers designed for community members.</p>
     </div>
 
+<section class="wallpaper-upload-section">
+  <h2>Share Your Wallpaper</h2>
+  <p>Upload your own Rem-inspired wallpaper to the DRS community gallery.</p>
+
+  <form id="wallpaperUploadForm">
+    <div class="form-group">
+      <label for="wallpaperTitle">Wallpaper Title</label>
+      <input
+        type="text"
+        id="wallpaperTitle"
+        maxlength="60"
+        placeholder="Enter wallpaper title"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="wallpaperArtist">Your Name</label>
+      <input
+        type="text"
+        id="wallpaperArtist"
+        maxlength="30"
+        placeholder="Enter your display name"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="wallpaperCategory">Category</label>
+      <select id="wallpaperCategory" required>
+        <option value="Phone">Phone</option>
+        <option value="Desktop">Desktop</option>
+        <option value="Minimalist">Minimalist</option>
+        <option value="Night Sky">Night Sky</option>
+        <option value="General">General</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="wallpaperDescription">Description (Optional)</label>
+      <textarea
+        id="wallpaperDescription"
+        maxlength="300"
+        placeholder="Tell us about your wallpaper"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="wallpaperFile">Choose Wallpaper</label>
+      <input
+        type="file"
+        id="wallpaperFile"
+        accept="image/png,image/jpeg,image/webp"
+        required
+      >
+    </div>
+
+    <button type="submit" id="wallpaperUploadBtn">
+      Upload Wallpaper
+    </button>
+
+    <p id="wallpaperUploadStatus" role="status"></p>
+  </form>
+</section>
+
     <!-- Wallpaper Categories Grid -->
     <div class="wallpaper-grid">
       <div class="wallpaper-card">
