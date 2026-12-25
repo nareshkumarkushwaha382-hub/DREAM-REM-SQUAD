@@ -50,7 +50,11 @@ function revealSpoiler(boxId) {
   }
 }
 
-// DRS Wallpaper Download System
+
+// =====================================
+// DRS WALLPAPER DOWNLOAD SYSTEM
+// =====================================
+
 document.addEventListener("DOMContentLoaded", () => {
   const wallpaperCards = document.querySelectorAll(".wallpaper-card");
 
@@ -59,8 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const button = card.querySelector("button");
 
     if (!image || !button) return;
-
-    button.removeAttribute("onclick");
 
     button.addEventListener("click", async () => {
       const imageURL = image.getAttribute("src");
@@ -73,25 +75,34 @@ document.addEventListener("DOMContentLoaded", () => {
         const response = await fetch(imageURL);
 
         if (!response.ok) {
-          throw new Error("Image could not be downloaded.");
+          throw new Error(`Image request failed: ${response.status}`);
         }
 
         const blob = await response.blob();
+
+        if (!blob.type.startsWith("image/")) {
+          throw new Error("The requested file is not an image.");
+        }
+
         const blobURL = URL.createObjectURL(blob);
 
         const link = document.createElement("a");
         link.href = blobURL;
-        link.download = imageURL.split("/").pop() || "DRS-Wallpaper.png";
+        link.download = imageURL.split("/").pop().split("?")[0]
+          || "DRS-Wallpaper.png";
 
         document.body.appendChild(link);
         link.click();
         link.remove();
 
-        URL.revokeObjectURL(blobURL);
+        // Allow browser time to start the download.
+        setTimeout(() => URL.revokeObjectURL(blobURL), 3000);
 
-        button.textContent = "Downloaded!";
+        button.textContent = "Download Started!";
+
       } catch (error) {
-        console.error("DRS Download Error:", error);
+        console.error("DRS Wallpaper Download Error:", error);
+
         button.textContent = "Download Failed";
         alert("Unable to download wallpaper. Please try again.");
       }
@@ -103,6 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
 
 /* =================================
    DRS SUPABASE MEMBERSHIP SYSTEM
