@@ -563,3 +563,26 @@ footer strong {
 ::-webkit-scrollbar-thumb:hover {
   background: #367cad;
 }
+#gallery-grid .art-card {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#gallery-grid .art-card img {
+  transition: transform 0.3s ease;
+}
+
+#gallery-grid .art-card:hover img {
+  transform: scale(1.04);
+}
+
+#filter-buttons button.active {
+  background: #278bdc;
+  color: white;
+  border-color: #278bdc;
+}
+
+#art-modal .art-placeholder {
+  background: #101827;
+  padding: 12px;
+}
