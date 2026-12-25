@@ -41,43 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterGallery();
-    });
-  });
-
-  if (artSearchInput) {
-    artSearchInput.addEventListener('input', filterGallery);
-  }
-
-  const artModal = document.getElementById('art-modal');
-  const modalClose = document.getElementById('modal-close');
-  if (artModal && artCards.length > 0) {
-    artCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const titleEl = document.getElementById('modal-title');
-        const artistEl = document.getElementById('modal-artist');
-        const sourceEl = document.getElementById('modal-source');
-        if (titleEl) titleEl.textContent = card.getAttribute('data-title') || 'Artwork';
-        if (artistEl) artistEl.textContent = `Artist: ${card.getAttribute('data-artist') || 'Unknown Artist'}`;
-        if (sourceEl) sourceEl.textContent = `Source / Credit: ${card.getAttribute('data-source') || 'Coming Soon'}`;
-        artModal.classList.add('active');
-      });
-    });
-
-    const closeModal = () => artModal.classList.remove('active');
-    if (modalClose) modalClose.addEventListener('click', closeModal);
-    artModal.addEventListener('click', (e) => {
-      if (e.target === artModal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && artModal.classList.contains('active')) closeModal();
-    });
-  }
-});
+ 
 
 function revealSpoiler(boxId) {
   const spoilerBox = document.getElementById(boxId);
