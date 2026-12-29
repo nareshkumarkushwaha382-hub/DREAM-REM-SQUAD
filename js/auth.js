@@ -39,3 +39,34 @@ if (signupForm) {
     }
   });
 }
+// DRS Account Login
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("login-message");
+
+    message.textContent = "Logging in...";
+
+    try {
+      const { data, error } = await drsSupabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      message.textContent = "Login successful!";
+
+      window.location.href = "profile.html";
+
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  });
+}
