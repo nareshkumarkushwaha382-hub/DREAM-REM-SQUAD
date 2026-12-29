@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Dream Rem Squad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Dream Rem Squad</a>
+      <button class="hamburger" id="hamburger-btn">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Create Your DRS Account</h1>
+      <p>Join the community and create your own member profile.</p>
+
+      <form id="signup-form">
+        <label for="display-name">Display Name</label>
+        <input id="display-name" type="text" maxlength="40" required>
+
+        <label for="username">Username</label>
+        <input id="username" type="text" minlength="3" maxlength="24"
+               pattern="[a-z0-9_]+" placeholder="example_user" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" required>
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+        <p id="signup-message" role="status"></p>
+      </form>
+
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
