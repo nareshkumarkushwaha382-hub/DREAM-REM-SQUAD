@@ -66,7 +66,47 @@ editForm.addEventListener("submit", async (event) => {
   const bio = document.getElementById("edit-bio").value.trim();
   const country = document.getElementById("edit-country").value.trim();
   const favorite = document.getElementById("edit-favorite").value;
+const avatarFile = document.getElementById("edit-avatar").files[0];
+let avatarUrl = null;
 
+if (avatarFile) {
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(avatarFile.type)) {
+    message.textContent = "Please select a PNG, JPG or WebP image.";
+    return;
+  }
+
+  if (avatarFile.size > 2 * 1024 * 1024) {
+    message.textContent = "Image must be smaller than 2 MB.";
+    return;
+  }
+
+  const extension = avatarFile.type === "image/png"
+    ? "png"
+    : avatarFile.type === "image/webp" ? "webp" : "jpg";
+
+  const filePath = `${user.id}/${Date.now()}.${extension}`;
+
+  const { error: uploadError } = await drsSupabase.storage
+    .from("drs-avatars")
+    .upload(filePath, avatarFile);
+
+  if (uploadError) {
+    message.textContent = uploadError.message;
+    return;
+  }
+
+  const { data: publicData } = drsSupabase.storage
+    .from("drs-avatars")
+    .getPublicUrl(filePath);
+
+  avatarUrl = publicData.publicUrl;
+}
   if (!/^[a-z0-9_]{3,24}$/.test(username)) {
     message.textContent =
       "Username must be 3-24 characters using lowercase letters, numbers or underscores.";
@@ -76,13 +116,14 @@ editForm.addEventListener("submit", async (event) => {
   const { error } = await drsSupabase
     .from("drs_profiles")
     .update({
-      username,
-      display_name: displayName,
-      bio,
-      country,
-      favorite_section: favorite,
-      updated_at: new Date().toISOString()
-    })
+  username,
+  display_name: displayName,
+  bio,
+  country,
+  favorite_section: favorite,
+  ...(avatarUrl ? { avatar_url: avatarUrl } : {}),
+  updated_at: new Date().toISOString()
+})
     .eq("id", user.id);
 
   if (error) {
