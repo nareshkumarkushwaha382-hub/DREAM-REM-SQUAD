@@ -23,7 +23,21 @@
   <main class="section">
     <div class="container">
       <h1>Edit Your Profile</h1>
+<div class="avatar-editor">
+  <img
+    id="edit-avatar-preview"
+    src="assets/drs-logo.png"
+    alt="Avatar preview"
+    width="120"
+  >
 
+  <label for="edit-avatar">Profile Picture</label>
+  <input
+    id="edit-avatar"
+    type="file"
+    accept="image/png,image/jpeg,image/webp"
+  >
+</div>
       <form id="edit-profile-form">
         <label for="edit-display-name">Display Name</label>
         <input id="edit-display-name" type="text"
