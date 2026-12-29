@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Profile | Dream Rem Squad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Dream Rem Squad</a>
+      <button class="hamburger" id="hamburger-btn">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Member Profile</h1>
+
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <img id="profile-avatar" src="assets/drs-logo.png"
+               alt="Member profile picture">
+        </div>
+
+        <h2 id="profile-display-name">Loading...</h2>
+        <p id="profile-username"></p>
+        <p id="profile-bio"></p>
+
+        <div class="profile-details">
+          <p>Country: <span id="profile-country">Loading...</span></p>
+          <p>Favourite Section: <span id="profile-favorite">Loading...</span></p>
+          <p>Joined: <span id="profile-joined">Loading...</span></p>
+        </div>
+
+        <button id="edit-profile-btn" class="btn btn-primary">
+          Edit Profile
+        </button>
+
+        <button id="logout-btn" class="btn btn-secondary">
+          Logout
+        </button>
+
+        <p id="profile-message" role="status"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
