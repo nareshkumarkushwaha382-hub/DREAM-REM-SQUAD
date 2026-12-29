@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile | Dream Rem Squad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Dream Rem Squad</a>
+      <button class="hamburger" id="hamburger-btn">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Edit Your Profile</h1>
+
+      <form id="edit-profile-form">
+        <label for="edit-display-name">Display Name</label>
+        <input id="edit-display-name" type="text"
+               maxlength="40" required>
+
+        <label for="edit-username">Username</label>
+        <input id="edit-username" type="text"
+               minlength="3" maxlength="24"
+               pattern="[a-z0-9_]+" required>
+
+        <label for="edit-bio">Bio</label>
+        <textarea id="edit-bio" maxlength="250"
+                  placeholder="Tell the DRS community about yourself..."></textarea>
+
+        <label for="edit-country">Country</label>
+        <input id="edit-country" type="text">
+
+        <label for="edit-favorite">Favourite DRS Section</label>
+        <select id="edit-favorite">
+          <option>Fan Art</option>
+          <option>Wallpapers</option>
+          <option>Events</option>
+          <option>Community</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+          Save Changes
+        </button>
+
+        <p id="edit-profile-message" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/edit-profile.js"></script>
+</body>
+</html>
