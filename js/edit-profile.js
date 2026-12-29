@@ -140,5 +140,13 @@ if (avatarFile) {
     window.location.href = "profile.html";
   }, 1000);
 });
+document.getElementById("edit-avatar")
+  ?.addEventListener("change", (event) => {
+    const file = event.target.files[0];
 
+    if (file) {
+      document.getElementById("edit-avatar-preview").src =
+        URL.createObjectURL(file);
+    }
+  });
 loadEditProfile();
