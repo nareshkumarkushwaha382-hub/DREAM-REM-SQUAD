@@ -36,10 +36,11 @@ async function loadEditProfile() {
     profile.country || "";
 
   document.getElementById("edit-favorite").value =
-    profile.favorite_section || "Fan Art";
-}
+  profile.favorite_section || "Fan Art";
+
 document.getElementById("edit-avatar-preview").src =
   profile.avatar_url || "assets/drs-logo.png";
+}
 editForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
